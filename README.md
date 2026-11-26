@@ -8,6 +8,7 @@ Install and update technewsguy's VR projects with [Scoop](https://scoop.sh) or [
 | `rollingquest-vr` | [Rolling Quest VR](https://github.com/technewsguy/RollingQuest-VR): VR mod for **Rolling Quest** (itch.io) |
 | `shmcd-vr` | [SHMCD-VR](https://github.com/technewsguy/SHMCD-VR): VR mod for **SUPERHOT: MIND CONTROL DELETE** (Steam) |
 | `fez-vr` | [FEZ-VR](https://github.com/technewsguy/FEZ-VR): VR mod for **FEZ** (Steam), the game as a 3D diorama |
+| `superspec-vr` | [SuperSpec-VR](https://github.com/technewsguy/SuperSpec-VR): VR mod for **SuperSpec Rallycross** (Steam), chase and cockpit views |
 | `smashhit-vr` | [SmashHit-VR](https://github.com/technewsguy/SmashHit-VR): VR mod for **Smash Hit**, plays the Gear VR build on PC VR (bring your own APK) |
 
 New releases of each project show up here automatically within a few hours.
@@ -16,7 +17,7 @@ New releases of each project show up here automatically within a few hours.
 
 1. **Settings → Package managers → Scoop.** If Scoop isn't installed yet, UniGetUI offers to install it.
 2. Under **Buckets**, add a bucket named `vrmods` with the URL `https://github.com/technewsguy/scoop-vr-mods`.
-3. Search for `nslt-vr`, `rollingquest-vr`, `shmcd-vr`, `fez-vr` or `smashhit-vr` and install. Updates and uninstalls then work like any other package.
+3. Search for `nslt-vr`, `rollingquest-vr`, `shmcd-vr`, `fez-vr`, `superspec-vr` or `smashhit-vr` and install. Updates and uninstalls then work like any other package.
 
 ## Command line
 
@@ -26,6 +27,7 @@ scoop install vrmods/nslt-vr
 scoop install vrmods/rollingquest-vr
 scoop install vrmods/shmcd-vr
 scoop install vrmods/fez-vr
+scoop install vrmods/superspec-vr
 scoop install vrmods/smashhit-vr
 ```
 
@@ -53,6 +55,11 @@ scoop install vrmods/smashhit-vr
 - Finds FEZ through your Steam libraries and adds the mod next to `FEZ.exe` (FEZ's own files are not changed).
 - The first install adds **FEZ VR** to Steam and SteamVR with FEZ's artwork, plus desktop / Start menu shortcuts. Steam closes and restarts once; updates don't restart it.
 - Play **FEZ VR**; regular FEZ stays flat. Game somewhere unusual? Set `FEZVR_GAMEDIR` to its folder.
+
+**superspec-vr**
+- Finds SuperSpec Rallycross through your Steam libraries and installs the mod with the BepInEx 6 mod loader (the game's own files are not changed).
+- Play from Steam's normal **SuperSpec Rallycross** entry; it's listed in SteamVR's VR tab after Steam next restarts. The first start takes a minute or two.
+- Game somewhere unusual? Set `SSVR_GAMEDIR` to its folder.
 
 **smashhit-vr**
 - Installs SmashHit-VR with **Smash Hit VR** and **Smash Hit VR - Add to Steam** in the Start menu.

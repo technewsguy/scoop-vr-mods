@@ -1,0 +1,43 @@
+{
+    "version": "0.1.0",
+    "description": "VR mod for SuperSpec Rallycross (Steam): chase and cockpit views in a SteamVR headset.",
+    "homepage": "https://github.com/technewsguy/SuperSpec-VR",
+    "license": "MIT",
+    "notes": [
+        "SuperSpec-VR (with the BepInEx 6 mod loader) is installed into your SuperSpec Rallycross folder (found through Steam). The game's own files are not changed.",
+        "Play from Steam's normal 'SuperSpec Rallycross' entry: it starts in VR, and is listed in SteamVR's VR library tab after Steam next restarts.",
+        "The first start takes a minute or two while BepInEx prepares the game (it needs the internet that one time).",
+        "Game in an unusual place? Set the SSVR_GAMEDIR environment variable to its folder and install again.",
+        "Install log: %TEMP%\\ssvr-setup.log"
+    ],
+    "url": "https://github.com/technewsguy/SuperSpec-VR/releases/download/v0.1.0/SuperSpec-VR-v0.1.0.zip",
+    "hash": "fc00d2ae7524045e6cd5e2d1b8d20dafe108b909bcf92d5b56196a5c70886683",
+    "installer": {
+        "script": [
+            "$a = @('/S')",
+            "if ($env:SSVR_GAMEDIR) { $a += \"/GAMEDIR=`\"$env:SSVR_GAMEDIR`\"\" }",
+            "$p = Start-Process \"$dir\\SuperSpec-VR-Setup.exe\" -ArgumentList $a -Wait -PassThru",
+            "Get-Content \"$env:TEMP\\ssvr-setup.log\" -ErrorAction SilentlyContinue | Write-Host",
+            "if ($p.ExitCode -ne 0) { throw 'SuperSpec-VR setup failed (see the log above).' }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "# On update the new version's installer simply installs over the old one; only a real uninstall removes the mod.",
+            "if (($subCommand -eq 'uninstall') -or ($cmd -eq 'uninstall')) {",
+            "    $a = @('/S', '/UNINSTALL')",
+            "    if ($env:SSVR_GAMEDIR) { $a += \"/GAMEDIR=`\"$env:SSVR_GAMEDIR`\"\" }",
+            "    $p = Start-Process \"$dir\\SuperSpec-VR-Setup.exe\" -ArgumentList $a -Wait -PassThru",
+            "    Get-Content \"$env:TEMP\\ssvr-setup.log\" -ErrorAction SilentlyContinue | Write-Host",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://api.github.com/repos/technewsguy/SuperSpec-VR/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://github.com/technewsguy/SuperSpec-VR/releases/download/v$version/SuperSpec-VR-v$version.zip"
+    }
+}
