@@ -1,5 +1,5 @@
 {
-    "version": "1.1.1",
+    "version": "1.2.0",
     "description": "VR mod for New Super Lucky's Tale (Steam): play it in a SteamVR headset with motion controllers.",
     "homepage": "https://github.com/technewsguy/NSLT-VR",
     "license": "MIT",
@@ -9,9 +9,9 @@
         "Game in an unusual place? Set the NSLTVR_GAMEDIR environment variable to its folder and install again.",
         "Install log: %TEMP%\\nsltvr-setup.log"
     ],
-    "url": "https://github.com/technewsguy/NSLT-VR/releases/download/v1.1.1/NSLT-VR-v1.1.1.zip",
-    "hash": "c4b5706b211f89a3854a7791e701580da61d704fe3717ce67a29e8f3dbe66673",
-    "extract_dir": "NSLT-VR-v1.1.1",
+    "url": "https://github.com/technewsguy/NSLT-VR/releases/download/v1.2.0/NSLT-VR-v1.2.0.zip",
+    "hash": "62d4c2235f84fc3e945855832671327e7c5873526c3e451771da6c4c4e801ea5",
+    "extract_dir": "NSLT-VR-v1.2.0",
     "installer": {
         "script": [
             "$a = @('/S')",
