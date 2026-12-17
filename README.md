@@ -9,6 +9,7 @@ Install and update technewsguy's VR projects with [Scoop](https://scoop.sh) or [
 | `shmcd-vr` | [SHMCD-VR](https://github.com/technewsguy/SHMCD-VR): VR mod for **SUPERHOT: MIND CONTROL DELETE** (Steam) |
 | `fez-vr` | [FEZ-VR](https://github.com/technewsguy/FEZ-VR): VR mod for **FEZ** (Steam), the game as a 3D diorama |
 | `superspec-vr` | [SuperSpec-VR](https://github.com/technewsguy/SuperSpec-VR): VR mod for **SuperSpec Rallycross** (Steam), chase and cockpit views |
+| `gw3-vr` | [GW3-VR](https://github.com/technewsguy/GW3-VR): VR mod for **Geometry Wars 3: Dimensions Evolved** (Steam), stereo 3D with head tracking |
 | `smashhit-vr` | [SmashHit-VR](https://github.com/technewsguy/SmashHit-VR): VR mod for **Smash Hit**, plays the Gear VR build on PC VR (bring your own APK) |
 
 New releases of each project show up here automatically within a few hours.
@@ -17,7 +18,7 @@ New releases of each project show up here automatically within a few hours.
 
 1. **Settings → Package managers → Scoop.** If Scoop isn't installed yet, UniGetUI offers to install it.
 2. Under **Buckets**, add a bucket named `vrmods` with the URL `https://github.com/technewsguy/scoop-vr-mods`.
-3. Search for `nslt-vr`, `rollingquest-vr`, `shmcd-vr`, `fez-vr`, `superspec-vr` or `smashhit-vr` and install. Updates and uninstalls then work like any other package.
+3. Search for `nslt-vr`, `rollingquest-vr`, `shmcd-vr`, `fez-vr`, `superspec-vr`, `gw3-vr` or `smashhit-vr` and install. Updates and uninstalls then work like any other package.
 
 ## Command line
 
@@ -28,6 +29,7 @@ scoop install vrmods/rollingquest-vr
 scoop install vrmods/shmcd-vr
 scoop install vrmods/fez-vr
 scoop install vrmods/superspec-vr
+scoop install vrmods/gw3-vr
 scoop install vrmods/smashhit-vr
 ```
 
@@ -60,6 +62,12 @@ scoop install vrmods/smashhit-vr
 - Finds SuperSpec Rallycross through your Steam libraries and installs the mod with the BepInEx 6 mod loader (the game's own files are not changed).
 - Play from Steam's normal **SuperSpec Rallycross** entry; it's listed in SteamVR's VR tab after Steam next restarts. The first start takes a minute or two.
 - Game somewhere unusual? Set `SSVR_GAMEDIR` to its folder.
+
+**gw3-vr**
+- Finds Geometry Wars 3: Dimensions Evolved through your Steam libraries and adds the mod next to `GW3.exe` (a `d3d9.dll`; the game's own files are not changed, and another mod's `d3d9.dll` is kept and put back on uninstall).
+- Start SteamVR, then play from Steam's normal **Geometry Wars 3** entry; it's listed in SteamVR's VR tab after Steam next restarts. Without a headset it's the normal flat game.
+- PlayStation 4 controller: turn Steam Input off for the game. Settings are in `gw3vr.ini` in the game folder and survive updates.
+- Game somewhere unusual? Set `GW3VR_GAMEDIR` to its folder.
 
 **smashhit-vr**
 - Installs SmashHit-VR with **Smash Hit VR** and **Smash Hit VR - Add to Steam** in the Start menu.

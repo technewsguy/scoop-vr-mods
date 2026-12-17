@@ -1,0 +1,43 @@
+{
+    "version": "0.1.0",
+    "description": "VR mod for Geometry Wars 3: Dimensions Evolved (Steam): stereo 3D with head tracking in a SteamVR headset.",
+    "homepage": "https://github.com/technewsguy/GW3-VR",
+    "license": "MIT",
+    "notes": [
+        "GW3-VR is installed into your Geometry Wars 3 folder (found through Steam), next to GW3.exe.",
+        "Start SteamVR, then play from Steam's normal entry for the game. It's listed in SteamVR's VR tab after Steam next restarts.",
+        "PlayStation 4 controller: turn Steam Input off for the game. Settings: gw3vr.ini in the game folder (kept on updates).",
+        "Game in an unusual place? Set the GW3VR_GAMEDIR environment variable to its folder and install again.",
+        "Install log: %TEMP%\\gw3vr-setup.log"
+    ],
+    "url": "https://github.com/technewsguy/GW3-VR/releases/download/v0.1.0/GW3-VR-v0.1.0.zip",
+    "hash": "342c1ed4112961ec28330698461646fe4e2a5b488b641be5959b6cf01205c3e2",
+    "installer": {
+        "script": [
+            "$a = @('/S')",
+            "if ($env:GW3VR_GAMEDIR) { $a += \"/GAMEDIR=`\"$env:GW3VR_GAMEDIR`\"\" }",
+            "$p = Start-Process \"$dir\\GW3-VR-Setup.exe\" -ArgumentList $a -Wait -PassThru",
+            "Get-Content \"$env:TEMP\\gw3vr-setup.log\" -ErrorAction SilentlyContinue | Write-Host",
+            "if ($p.ExitCode -ne 0) { throw 'GW3-VR setup failed (see the log above).' }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "# On update the new version's installer simply installs over the old one; only a real uninstall removes the mod.",
+            "if (($subCommand -eq 'uninstall') -or ($cmd -eq 'uninstall')) {",
+            "    $a = @('/S', '/UNINSTALL')",
+            "    if ($env:GW3VR_GAMEDIR) { $a += \"/GAMEDIR=`\"$env:GW3VR_GAMEDIR`\"\" }",
+            "    $p = Start-Process \"$dir\\GW3-VR-Setup.exe\" -ArgumentList $a -Wait -PassThru",
+            "    Get-Content \"$env:TEMP\\gw3vr-setup.log\" -ErrorAction SilentlyContinue | Write-Host",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://api.github.com/repos/technewsguy/GW3-VR/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "url": "https://github.com/technewsguy/GW3-VR/releases/download/v$version/GW3-VR-v$version.zip"
+    }
+}
